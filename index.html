@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: url('Notes icon.jpeg')center/cover no-repeat;
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container{
+            background: plum;
+            padding:25px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px lightcyan;
+        }
+        h1{
+            text-align: center;
+            margin-bottom: 20px;
+            color: navy;
+        }
+        input{
+            width: 60%;
+            padding: 10px;
+            border: 1px solid rgb(111, 111, 213);
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        button{
+            padding: 10px 15px;
+            background: lavender;
+            color: blueviolet;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover{
+            background: rgb(42, 62, 141);
+        }
+        ul{
+            margin-top: 20px;
+            padding: 0;
+        }
+        li{
+            list-style: none;
+            background: lavenderblush;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+    <h1>To Do List</h1>
+    <input id="task" placeholder="enter task">
+    <button onclick="AddTask()">ADD</button>
+    <ul id="list"></ul>
+    <script>
+        function AddTask(){
+            let text=document.getElementById("task").value;
+            if(text=="")return;
+            let li=document.getElementById("li");
+            li.innerHTML=text;
+            document.getElementById("list").appendChild(li);
+            document.getElementById("task").value="";
+        }
+    </script>
+</body>
+</html>
